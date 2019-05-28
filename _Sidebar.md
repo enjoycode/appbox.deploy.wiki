@@ -1,2 +1,2 @@
-'''Contents'''
-* [[Home | AppBoxFuture Wiki]]
+### Contents
+* [[Home | Home]]

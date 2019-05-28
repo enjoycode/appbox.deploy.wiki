@@ -21,14 +21,14 @@
 
 ## 2.组件组合
 &emsp;&emsp;组合其他子组件时，需要先在脚本内注册局部组件，如下图所示：
-![](6.imgs/RegisterComponent.png)
+[[6.imgs/RegisterComponent.png]]
 
 &emsp;&emsp;然后在模版内放置注册的子组件，如下图所示：
-![](6.imgs/UseComponent.png)
+[[6.imgs/UseComponent.png]]
 
 ## 3.组件路由
 &emsp;&emsp;每个视图模型默认是不加入路由表的（sys.Home例外是默认的主页），如果在运行时需要通过浏览器地址栏直接访问视图模型，必须将视图模型加入路由表，如下图所示：
-![](6.imgs/ViewRoute.png)
+[[6.imgs/ViewRoute.png]]
 
 * Tip1: 自定义路径如果为空，则使用默认路径，如http://地址/app/index.html#/sys/EmploeeList；不为空则为http://地址/app/index.html#/{自定义路径}；
 * Tip2: 自定义名称支持多级，如: PersonInfo/Address。
@@ -36,7 +36,7 @@
 ## 4.服务集成
 &emsp;&emsp;框架支持两种方式调用服务模型进行业务逻辑处理：
 ### 4.1 异步await方式：
-![](6.imgs/CallService.gif)
+[[6.imgs/CallService.gif]]
 
 ### 4.2 异步Promise方式：
 ```javascript
@@ -53,7 +53,7 @@ export default class Home extends Vue {
 
 ## 5.组件调试
 &emsp;&emsp;本想跟服务模型一样在服务端跑一个调试进程，但考虑实现复杂暂直接利用浏览器的调试功能。另由于作者的半吊子Web前端水平，暂没有搞定sourcemap，所以浏览器调试器内显示的源码是视图设计器编译转换过后的，比较丑陋，具体参考下图所示：
-![](6.imgs/ViewDebug.png)
+[[6.imgs/ViewDebug.png]]
 
 * Tip: 在调试器Sources面板快捷键CMD+p然后输入{应用名}.{视图名}如sys.Home.js可以快速定位编译转换后的源码。
 

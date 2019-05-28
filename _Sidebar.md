@@ -4,4 +4,4 @@
 * [[QuickStart | QuickStart]]
 
 ### Blogs
-* [[1.Hello Future | blogs/blog1.Hello-Future]]
+* [[1.Hello Future | blog1.Hello-Future]]

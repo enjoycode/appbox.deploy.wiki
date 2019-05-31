@@ -56,9 +56,15 @@ await EntityStore.DeleteAsync(emps[0]);
 &emsp;&emsp;这部分实现参考以下流程图，需要注意的是存储引擎是基于RocksDB的，实体数据转换为KV数据（如Key=Id, Value=[字段标识:字段值;字段标识:字段值]），这样转换过程就不需要使用反射或Emit。
 [[8.imgs/Runtime.jpg]]
 
-# 三、查询限制
+# 三、性能测试
+&emsp;&emsp;作者做了简单的性能测试(单节点I74C8G虚拟机)：
+* 并发插入不带索引不带外键的简单实体约28000tps;
+* 通过惟一索引查询约80000qps;
+* 带条件扫描少量记录约35000qps。
+
+# 四、查询限制
 * 存储引擎不支持join，可通过分别查询出数据后利用Linq做join操作；
 * 存储引擎暂只支持根据Entity.Id或指定索引查询排序，不支持自定义排序。
 
-# 四、本篇小结
+# 五、本篇小结
 &emsp;&emsp;本篇主要介绍了框架集成的ORM的另类实现，[Github](https://github.com/enjoycode/appbox.deploy)上的运行时已经更新可测试。如果您有问题或Bug报告，请留言或在[Github](https://github.com/enjoycode/appbox.deploy)提交Issue。

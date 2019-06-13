@@ -46,14 +46,14 @@
 ## 3. 读写流程
 * 读流程较简单: 发送读元数据命令至BlobMetaRaftGroup获取文件元数据（缓存），然后再分小块发读命令至目标ChunkRaftGroup获取文件小块数据；
 * 写流程要考虑元数据与文件数据的一致性，还要考虑在目录下无可用ChunkRaftGroup时创建新的组，具体参考以下设计草图：
-[[5.imgs/WriteFlow.jpg]]
+![](../blogs/5.imgs/WriteFlow.jpg)
 
 # 二. 实现效果
 &emsp;&emsp;根据以上设计在经历了1个月的编码后已初步实现（其中约一半时间在更改架构，抛弃了Mono依赖，改为Hosting CoreCLR，性能提升1倍），在框架IDE内每个Application内有个"BlobStore"节点，如下图所示可测试上传文件，然后通过浏览器访问上传至/pub目录内的文件（http://{地址:端口}/blob/{app名称}/{文件路径} eg: http://xx.xx.xx.xx:5000/blob/sys/imgs/aa.jpg）
-[[5.imgs/BlobStoreView.png]]
+![](../blogs/5.imgs/BlobStoreView.png)
 
 &emsp;&emsp;作者简单测试了一下通过框架WebHost下载文件的性能(测试时尚未实现缓存元数据, 虚拟机I74C8G)，如下图所示：
-[[5.imgs/BlobReadPerf.jpg]]
+![](../blogs/5.imgs/BlobReadPerf.jpg)
 
 # 三. 本篇小结
 &emsp;&emsp;本实现适用于存储大量小文件，如业务单证的附件，或者用于OA系统作为文档库。目前只是实现了基本的上传下载功能，删除、重命名、Chunk合并等功能尚未实现，另待将来框架实现反向索引后再实现全文搜索功能。

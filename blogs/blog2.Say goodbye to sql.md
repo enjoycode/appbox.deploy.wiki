@@ -15,7 +15,7 @@
 #### 简化应用系统架构
 整个应用系统由一个或多个节点组成，每个节点负责处理用户请求及存储，随需扩展节点。
 #### 表分区
-大表支持定义为按分区键分区存储（类似于Cassandra的PartitionKey），同时支持分区索引及全局索引，以避免热点问题，另外删除整个分区对性能的影响较小。
+大表支持定义为按分区键分区存储（类似于Cassandra的PartitionKey），以避免热点问题，同时支持分区索引及全局索引，另外删除整个分区对性能的影响较小。
 #### 强一致性事务
 基于Raft及2PC支持分布式事务（类似于TiDB, Cockroach)。
 #### 简单的Api
@@ -35,10 +35,10 @@ q.Filter(t => t.CreateTime >= startday && t.CreateTime < endday); //指定分区
 var list = await q.ToListAsync(t => new {t.Id, t.LAT, t.LNG}); //选择指定列
 ```
 
-小Tip: 
-1. 在实现表扫描及聚合扫描时，作者利用C#的Emit直接生成条件过滤代码，类似于PG10 llvm生成代码。
-2. 关于Join将只支持LeftJoin，复杂Join只能在服务代码内利用C#的Linq处理。
-3. 目前事务隔离级别只支持ReadCommitted及Seializable，但纯读支持本地读、线性一致性读、事务读。
+>小Tip: 
+>1. 在实现表扫描及聚合扫描时，作者利用C#的Emit直接生成条件过滤代码，类似于PG10 llvm生成代码。
+>2. 关于Join将只支持LeftJoin，复杂Join只能在服务代码内利用C#的Linq处理。
+>3. 目前事务隔离级别只支持ReadCommitted及Seializable，但纯读支持本地读、线性一致性读、事务读。
 
 &emsp;&emsp;目前作者还在不断踩坑与尝试实现上述目标，当然首先要感谢上述所提的那些技术先驱们，在此希望有志同道合者来共同完成它。已实现的技术原型参考前篇
 [AppBoxFuture(一): Hello Future!](https://www.cnblogs.com/BaiCai/p/10018947.html)，下篇“分而治之”将介绍框架的分区表实现。

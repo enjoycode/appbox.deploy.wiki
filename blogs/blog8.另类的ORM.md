@@ -7,7 +7,7 @@
 
 # 一、CRUD操作
 &emsp;&emsp;还是用系统自带的Emploee模型作为示例，在IDE新建服务模型添加以下代码保存发布后可通过主菜单->Service->Invoke运行测试：
-[[8.imgs/EntityModel.png]]
+![](../blogs/8.imgs/EntityModel.png)
 
 ```csharp
 //事务新建两条记录
@@ -20,13 +20,11 @@ emp2.Name = "Johne";
 emp2.Account = "johne@appbox.dev"
 emp2.Birthday = new DateTime(1979, 1, 2);
 
-var txn = await Transaction.BeginAsync();
-try {
+using(var txn = await Transaction.BeginAsync())
+{
     await EntityStore.SaveAsync(emp1, txn);
     await EntityStore.SaveAsync(emp2, txn);
     await txn.CommitAsync();
-} catch (Exception ex) {
-    txn.Rollback();
 }
 
 //查询记录
@@ -46,7 +44,7 @@ await EntityStore.DeleteAsync(emps[0]);
 # 二、实现原理
 ## 设计时:
 &emsp;&emsp;这部分实现重度依赖Roslyn功能，服务端在开发人员登录至IDE后会通过Roslyn生成虚拟项目。
-[[8.imgs/Designtime.jpg]]
+![](../blogs/8.imgs/Designtime.jpg)
 * 实体模型保存时服务端生成虚拟的实体类代码，并加入虚拟项目内；
 * 服务模型保存时服务端生成虚拟的服务类代码，并加入虚拟项目内；发布时服务端的编译引擎解析虚拟的服务代码，然后转换为运行时服务代码，再通过Roslyn编译为动态服务组件。其中虚拟代码转换为运行时代码的过程主要是：
 1. 将实体属性取赋值操作(eg: entity.Name = "aa" 或 var temp = entity.Name)转换为针对运行时Entity类的GetXXX()及SetXXX()操作。**这里需要注意的是运行时只存在一个Entity类（类似于KVO通过字典表保存属性值）**；
@@ -54,7 +52,7 @@ await EntityStore.DeleteAsync(emps[0]);
 
 ## 运行时:
 &emsp;&emsp;这部分实现参考以下流程图，需要注意的是存储引擎是基于RocksDB的，实体数据转换为KV数据（如Key=Id, Value=[字段标识:字段值;字段标识:字段值]），这样转换过程就不需要使用反射或Emit。
-[[8.imgs/Runtime.jpg]]
+![](../blogs/8.imgs/Runtime.jpg)
 
 # 三、性能测试
 &emsp;&emsp;作者做了简单的性能测试(单节点I74C8G虚拟机)：

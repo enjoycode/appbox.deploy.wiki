@@ -2,7 +2,7 @@
 
 1. 极简的分布式系统架构
    根据需要可单节点或集群部署，如下图所示：
-![](../blogs/1.imgs/Arch-New.png)
+![](imgs/1_Arch-New.png)
 
 2. 模型驱动开发（MDD）：
 
@@ -41,13 +41,13 @@ $> sudo ./appbox --init=10.211.55.10:9000 --peer=1.1.1
 ### 实体模型（EntityModel对应数据结构)
 
 &emsp;&emsp;暂用系统内置的员工模型作为示例（注意：Account成员上有惟一索引）。
-![](../blogs/1.imgs/EntityModel.png)
+![](imgs/1_EntityModel.png)
 
 ### 服务模型（ServiceModel对应业务逻辑）
 
 &emsp;&emsp;在左侧模型树内选择Services节点，点击主菜单“New->Service”，弹出新建对话框输入服务名称：EmpService后点击OK,然后从左侧模型树内展开并选择新建的EmpService,出现服务模型编辑界面,输入以下示例服务代码：
 注意：服务代码编辑时有智能提示，在IDE底部的"Problems"会提示代码错误
-![](../blogs/1.imgs/ServiceModel.png)
+![](imgs/1_ServiceModel.png)
 
 ``` csharp
 using System;
@@ -115,7 +115,7 @@ export default class EmpList extends Vue {
 ```
 
 此时在预览界面点击“查找”按钮，即可看到列表结果，在“查询关键词”输入“Admin“即可过滤。
-![](../blogs/1.imgs/ViewModel.png)
+![](imgs/1_ViewModel.png)
 
 # 小结
 

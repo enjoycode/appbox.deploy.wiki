@@ -2,7 +2,7 @@
 
 1. 极简的分布式系统架构
    根据需要可单节点或集群部署，如下图所示：
-   [[blogs/1.imgs/Arch-New.png]]
+![](imgs/1_Arch-New.png)
 
 2. 模型驱动开发（MDD）：
 

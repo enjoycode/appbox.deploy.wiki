@@ -4,7 +4,7 @@
 
 &emsp;&emsp;在设计实体模型时先要估算数据量来确定是否需要分区存储，一般的基础信息如客户信息之类的不需要分区，但订单之类的动态数据，可以根据年或月份作为分区键，如果是SaaS类的应用，可以用租户Id + 期间作为分区键。
 
-&emsp;&emsp;作者录了个演示视频[演示视频链接](http://player.youku.com/embed/XNDAwODI2OTc4MA==), 简单说明一下演示内容:
+&emsp;&emsp;作者录了个演示视频[演示视频链接](https://www.ixigua.com/i6702364335936635405), 简单说明一下演示内容:
 
 * 新建车辆状态(VehicleState)实体模型，加入VehicleId, Lng, Lat成员, 设置分区键为VehicleId;
 * 新建测试服务并发插入8万条记录，计算每秒tps(演示视频20行 i < loopCount 应为 j < loopCount)。

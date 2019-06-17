@@ -1,14 +1,20 @@
 ### 安装依赖包
-``` bash
+```bash
 $> sudo apt install libjemalloc ragel libhwloc libnuma libpciaccess libcrypto++ libboost-all libxml2 xfslibs libgnutls28 liblz4 libsctp systemtap-sdt libyaml-cpp libc-ares
 ```
 ### 安装运行时
-``` bash
+```bash
 $> git clone https://github.com/enjoycode/appbox.deploy.git
 ```
 ### 启动集群的第一个节点
-``` bash
+```bash
 $> sudo ./appbox --init=10.211.55.10:9000 --peer=1.1.1
 ```
 --init 指明初始化集群的第一个节点，请修改为本机地址；
 --peer 指明本节点的编号, [数据中心编号].[机架编号].[机器编号]
+
+### 清空数据重新初始化
+如果未指明存储目录，数据在同目录下的data目录内。
+```bash
+$> sudo rm -rf data
+```

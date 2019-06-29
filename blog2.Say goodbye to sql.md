@@ -32,7 +32,7 @@ await EntityStore.SaveAsync(pos);
 再举个简单的表扫描查询例子，支持其他查询方式如索引扫描，聚合扫描等：
 ```csharp
 var q = new TableScan<Entities.VehiclePosition>();
-q.Partions(p => p.VehicleId == vehicleId); //指定分区条件
+q.Partitions.Equal(t => t.VehicleId, 1); //指定分区谓词
 q.Filter(t => t.CreateTime >= startday && t.CreateTime < endday); //指定分区内记录过滤条件
 var list = await q.ToListAsync(t => new {t.Id, t.LAT, t.LNG}); //选择指定列
 ```

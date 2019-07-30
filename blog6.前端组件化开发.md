@@ -17,7 +17,7 @@
 
 * Tip1: 在代码编辑内CMD+S保存, CMD+1,CMD+2,CMD+3分别切换模版、脚本、样式编辑；
 * Tip2: 点击顶部"Preview"在右侧显示预览窗口；
-* Tip3: 框架集成的ElementUI组件均注册为全局组件，且前缀为e-xxxx，非默认的el-xxxx。
+* Tip3: 框架集成的ElementUI组件均注册为全局组件，~~且前缀为e-xxxx，非默认的el-xxxx。~~
 
 ## 2.组件组合
 &emsp;&emsp;组合其他子组件时，需要先在脚本内注册局部组件，如下图所示：

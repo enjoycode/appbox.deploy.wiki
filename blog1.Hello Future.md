@@ -20,7 +20,7 @@
 
 ### 安装依赖包
 ``` bash
-$> sudo apt install libjemalloc1 libsnappy1v5 libboost-program-options1.65.1 libboost-system1.65.1 libboost-filesystem1.65.1 libboost-thread1.65.1 libcrypto++6 libgnutlsxx28 libyaml-cpp0.5v5 libxml2 libnuma1 libhwloc5 libc-ares2 libatomic1 libtool
+$> sudo apt install libjemalloc1 libsnappy1v5 libboost-program-options1.65.1 libboost-system1.65.1 libboost-filesystem1.65.1 libboost-thread1.65.1 libcrypto++6 libgnutlsxx28 libyaml-cpp0.5v5 libxml2 libnuma1 libhwloc5 libc-ares2 libatomic1
 ```
 ### 安装运行时
 ``` bash
@@ -35,7 +35,7 @@ $> sudo ./appbox --init=10.211.55.10:9000 --peer=1.1.1
 
 # 开发体验
 
-打开浏览器（建议新版Chrome)，输入http://10.211.55.10:5000/dev/index.html
+打开浏览器（建议新版Chrome)，输入http://10.211.55.10:5000/dev
 出现登录界面，输入用户名：Admin，密码：760wb,登录后跳转至框架集成开发环境界面。
 
 ### 实体模型（EntityModel对应数据结构)
@@ -79,19 +79,19 @@ namespace sys.ServiceLogic
 
 ```html
 <div>
-    <e-button-group>
-        <e-button type="primary" icon="fas fa-plus-circle"> 新建</e-button>
-        <e-button type="primary" icon="fas fa-search" @click="loadData"> 查找</e-button>
-    </e-button-group>
-    <e-input v-model="qname" placeholder="查询关键词" icon="search" style="width:150px" size="small">
-    </e-input>
+    <el-button-group>
+        <el-button type="primary" icon="fas fa-plus-circle"> 新建</el-button>
+        <el-button type="primary" icon="fas fa-search" @click="loadData"> 查找</el-button>
+    </el-button-group>
+    <el-input v-model="qname" placeholder="查询关键词" icon="search" style="width:150px" size="small">
+    </el-input>
 
-    <e-table :data="emps" border highlight-current-row>
-        <e-table-column prop="Name" label="名称" width="220">
-        </e-table-column>
-        <e-table-column prop="Account" label="帐号">
-        </e-table-column>
-    </e-table>
+    <el-table :data="emps" border highlight-current-row>
+        <el-table-column prop="Name" label="名称" width="220">
+        </el-table-column>
+        <el-table-column prop="Account" label="帐号">
+        </el-table-column>
+    </el-table>
 </div>
 ```
 

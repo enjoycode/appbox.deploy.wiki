@@ -1,6 +1,6 @@
 ### 安装依赖包
 ```bash
-$> sudo apt install libjemalloc1 libsnappy1v5 libboost-program-options1.65.1 libboost-system1.65.1 libboost-filesystem1.65.1 libboost-thread1.65.1 libcrypto++6 libgnutlsxx28 libyaml-cpp0.5v5 libxml2 libnuma1 libhwloc5 libc-ares2 libatomic1
+$> sudo apt install libsnappy1v5 libboost-program-options1.65.1 libboost-system1.65.1 libboost-filesystem1.65.1 libboost-thread1.65.1 libcrypto++6 libgnutlsxx28 libyaml-cpp0.5v5 libxml2 libnuma1 libhwloc5 libc-ares2 libatomic1 libunistring2
 ```
 ### 安装运行时
 ```bash

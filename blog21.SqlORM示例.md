@@ -135,7 +135,7 @@ Select t."OrderId",t."ProductCode",t."Quantity",j1."Code" "Product.Code",j1."Nam
 # 更新同时返回值 [2020-02-19更新]
 &emsp;&emsp;适用于扣减库存同时返回扣减后的值，以判断是否超出库存数量。
 ```csharp
-public async Task<object> Subtract(int itemId, int amount)
+public async Task Subtract(int itemId, int amount)
 {
     using var conn = await DataStore.Default.OpenConnectionAsync();
     using var txn = conn.BeginTransaction();

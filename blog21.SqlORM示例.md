@@ -151,6 +151,10 @@ public async Task Subtract(int itemId, int amount)
 }
 ```
 
+```sql
+Update "sys.TestStocks" t Set "Amount" = "Amount" + @p1 Where t."ItemId" = @p1 RETURNING "Amount"
+```
+
 
 # 小结
 &emsp;&emsp;[GitHub](https://github.com/enjoycode/appbox.deploy)上的运行时已更新可安装测试，作者下一步重点是实现独立的不依赖内置存储的版本，并且实现模型包的导入与导出功能。另一边码代码一边码文实属不易，作者需要您的支持请您多多点赞推荐！

@@ -132,5 +132,25 @@ Select t."OrderId",t."ProductCode",t."Quantity",j1."Code" "Product.Code",j1."Nam
 > 暂未实现Explicit loading(显式加载);
 > 暂不支持Lazy loading(延迟加载)
 
+# 更新同时返回值 [2020-02-19更新]
+&emsp;&emsp;适用于扣减库存同时返回扣减后的值，以判断是否超出库存数量。
+```csharp
+public async Task<object> Subtract(int itemId, int amount)
+{
+    using var conn = await DataStore.Default.OpenConnectionAsync();
+    using var txn = conn.BeginTransaction();
+    var upcmd = new SqlUpdateCommand<Entities.TestStocks>();
+    upcmd.Update(t => t.Amount = t.Amount - amount);
+    upcmd.Where(t => t.ItemId == itemId);
+    //var outs = upcmd.Output(t => new { t.ItemId, t.Amount });
+    var outs = upcmd.Output(t => t.Amount); //在下句执行前指定返回值
+    await DataStore.Default.ExecCommandAsync(upcmd, txn); //显式指定事务执行
+    if (outs.Count != 1 || outs[0] < 0) //在执行后检查返回结果
+        throw new Exception("库存不足");
+    txn.Commit(); //成功递交事务
+}
+```
+
+
 # 小结
 &emsp;&emsp;[GitHub](https://github.com/enjoycode/appbox.deploy)上的运行时已更新可安装测试，作者下一步重点是实现独立的不依赖内置存储的版本，并且实现模型包的导入与导出功能。另一边码代码一边码文实属不易，作者需要您的支持请您多多点赞推荐！

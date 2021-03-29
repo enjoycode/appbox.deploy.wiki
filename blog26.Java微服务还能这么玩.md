@@ -92,7 +92,7 @@ sudo ./install-dependencies.sh
 ```
 
 4. 打开浏览器访问IDE
-http://地址:8000/dev/index.html, 用户名: Admin 密码：随意（暂未实现验证密码）
+http://地址:8000/dev/index.html, 用户名: Admin 密码：760wb
 
 # 五、本篇小结
 &emsp;&emsp;整个java实现从7月底开始历时5个月，中间还绕了1个月的弯路，争取1至2个月内达到基本可用的状态，在此欢迎感兴趣的小伙伴加入我们！
